@@ -75,35 +75,71 @@ export const navLinks = [
 // ─── Tools ───────────────────────────────────────────────────────────────
 
 export type ToolIcon =
+  // Languages
+  | "typescript"
   | "javascript"
   | "python"
   | "java"
-  | "haskell"
+  | "kotlin"
   | "c"
+  | "lua"
+  | "haskell"
   | "gnu"
+  // Frontend
   | "nextjs"
   | "react"
+  | "svelte"
   | "tailwind"
+  | "vite"
+  // Backend & database
   | "nodejs"
+  | "express"
+  | "fastapi"
+  | "supabase"
+  | "postgresql"
   | "mysql"
+  | "firebase"
+  | "redis"
+  // AI & data
+  | "claude"
+  | "gemini"
+  | "ollama"
+  | "scikitlearn"
+  | "pandas"
+  | "numpy"
+  | "jupyter"
+  // Mobile & game
+  | "jetpackcompose"
+  | "android"
+  | "roblox"
+  // Workflow
   | "git"
-  | "github";
+  | "github"
+  | "docker"
+  | "vercel"
+  | "vitest"
+  | "jest";
 
 export type ToolGroup = {
   name: string;
-  icon: "languages" | "frontend" | "backend" | "workflow";
+  icon: "languages" | "frontend" | "backend" | "ai" | "mobile" | "workflow";
   tools: { name: string; icon: ToolIcon }[];
 };
 
+// Disusun dari stack yang benar-benar dipakai di project (lihat `projects`).
+// Jumlah grup sebaiknya genap: panelnya grid 2 kolom.
 export const toolGroups: ToolGroup[] = [
   {
     name: "Languages",
     icon: "languages",
     tools: [
+      { name: "TypeScript", icon: "typescript" },
       { name: "JavaScript", icon: "javascript" },
       { name: "Python", icon: "python" },
       { name: "Java", icon: "java" },
+      { name: "Kotlin", icon: "kotlin" },
       { name: "C", icon: "c" },
+      { name: "Luau", icon: "lua" },
       { name: "Haskell", icon: "haskell" },
       { name: "GNU Prolog", icon: "gnu" },
     ],
@@ -114,15 +150,45 @@ export const toolGroups: ToolGroup[] = [
     tools: [
       { name: "Next.js", icon: "nextjs" },
       { name: "React", icon: "react" },
+      { name: "SvelteKit", icon: "svelte" },
       { name: "Tailwind CSS", icon: "tailwind" },
+      { name: "Vite", icon: "vite" },
     ],
   },
   {
-    name: "Backend & Data",
+    name: "Backend & Database",
     icon: "backend",
     tools: [
       { name: "Node.js", icon: "nodejs" },
+      { name: "Express", icon: "express" },
+      { name: "FastAPI", icon: "fastapi" },
+      { name: "Supabase", icon: "supabase" },
+      { name: "PostgreSQL", icon: "postgresql" },
       { name: "MySQL", icon: "mysql" },
+      { name: "Firebase", icon: "firebase" },
+      { name: "Redis", icon: "redis" },
+    ],
+  },
+  {
+    name: "AI & Data",
+    icon: "ai",
+    tools: [
+      { name: "Claude API", icon: "claude" },
+      { name: "Gemini API", icon: "gemini" },
+      { name: "Ollama", icon: "ollama" },
+      { name: "scikit-learn", icon: "scikitlearn" },
+      { name: "pandas", icon: "pandas" },
+      { name: "NumPy", icon: "numpy" },
+      { name: "Jupyter", icon: "jupyter" },
+    ],
+  },
+  {
+    name: "Mobile & Game",
+    icon: "mobile",
+    tools: [
+      { name: "Jetpack Compose", icon: "jetpackcompose" },
+      { name: "Android", icon: "android" },
+      { name: "Roblox Studio", icon: "roblox" },
     ],
   },
   {
@@ -131,13 +197,18 @@ export const toolGroups: ToolGroup[] = [
     tools: [
       { name: "Git", icon: "git" },
       { name: "GitHub", icon: "github" },
+      { name: "Docker", icon: "docker" },
+      { name: "Vercel", icon: "vercel" },
+      { name: "Vitest", icon: "vitest" },
+      { name: "Jest", icon: "jest" },
     ],
   },
 ];
 
 // ─── Projects ────────────────────────────────────────────────────────────
 
-export type ProjectStatus = "LIVE" | "NEW" | "BETA" | "TOP 30" | "IN PROGRESS";
+export type ProjectStatus =
+  "LIVE" | "NEW" | "BETA" | "TOP 30" | "TOP 8" | "SEMIFINALIST" | "IN PROGRESS";
 
 export type ProjectImage = { src: string; width: number; height: number };
 
@@ -160,11 +231,56 @@ export type Project = {
   // kartu di-hover / dibuka. Kosong = tampil placeholder.
   image?: ProjectImage;
   status?: ProjectStatus;
-  // true = tampil di carousel, false = masuk Archive.
+  // true = tampil di carousel, false = masuk Archive. Urutan di array =
+  // urutan tampil; Archive menampilkan beberapa teratas dulu, sisanya lewat
+  // tombol "Show more" (lihat ARCHIVE_INITIAL di components/Projects.tsx).
   featured: boolean;
 };
 
 export const projects: Project[] = [
+  // ── Selected work (carousel) ──────────────────────────────────────────
+  {
+    id: "recomp-ai",
+    title: "Recomp AI",
+    category: "Hackathon · AI Platform",
+    year: "2026",
+    description:
+      "One platform for competition teams, from finding teammates to mentoring. An AI agent reads the official guidebook and proposes the roles a team needs, then every open role gets a ranked list of candidates with a transparent, algorithmic score and the reasons behind it. Semifinalist at STACK 2026 by GDGoC ITB (Team Cumlaude).",
+    stack: [
+      "Next.js",
+      "TypeScript",
+      "Supabase",
+      "Gemini API",
+      "Tailwind CSS",
+      "shadcn/ui",
+    ],
+    url: "https://recomp-ai-b6d1.vercel.app",
+    repoUrl: "https://github.com/adnankurniawann/Recomp-AI",
+    image: { src: "/projects/full/recomp-ai.jpg", width: 1440, height: 2557 },
+    status: "SEMIFINALIST",
+    featured: true,
+  },
+  {
+    id: "panenpasti",
+    title: "PanenPasti",
+    category: "Hackathon · Web App",
+    year: "2026",
+    description:
+      "Fair harvest pre-orders: connects farmers with food businesses before the harvest through a harvest calendar, automatic supplier matching, price prediction, and an AI assistant. Top 8 finalist at the LOGICODIX 2026 Hackathon by UNESA. I owned the AI, data, and matching side.",
+    stack: [
+      "Next.js",
+      "TypeScript",
+      "Supabase",
+      "PostgreSQL",
+      "OpenRouter",
+      "Vitest",
+    ],
+    url: "https://panenpasti.vercel.app",
+    repoUrl: "https://github.com/dhanesmd3/PanenPasti",
+    image: { src: "/projects/full/panenpasti.jpg", width: 1440, height: 3527 },
+    status: "TOP 8",
+    featured: true,
+  },
   {
     id: "ronda",
     title: "RONDA",
@@ -180,35 +296,34 @@ export const projects: Project[] = [
     featured: true,
   },
   {
-    id: "dailytective",
-    title: "Dailytective",
-    category: "Web Game",
+    id: "itbeli",
+    title: "ITBELI",
+    category: "Course Project · Backend",
     year: "2026",
     description:
-      "A daily detective game — one new case every morning from Grandma's house. Players search the room for evidence and deduce who, with what, and where. Every case is verified by a built-in solver before release, with streaks, ID/EN languages, and CI checks.",
-    stack: ["SvelteKit", "TypeScript", "Upstash Redis", "Vercel"],
-    url: "https://dailytective.dhanesworo.site",
-    repoUrl: "https://github.com/dhanesmd3/dailytective",
-    // Beranda + 4 langkah "How to play", disusun vertikal
-    image: {
-      src: "/projects/full/dailytective.jpg",
-      width: 1440,
-      height: 4500,
-    },
-    status: "LIVE",
+      "A preloved marketplace for the ITB community. As a backend developer I built the account module (sign-up with email verification, login sessions, bcrypt password hashing, role-based access middleware), legal documents, and profile APIs, plus their tests and the Vercel deployment (IF2150 Software Engineering).",
+    stack: ["Node.js", "Express", "PostgreSQL", "Jest", "Vercel"],
+    url: "https://itbeli.vercel.app",
+    repoUrl: "https://github.com/ghaniyul/IF2150-RPL-K01-G02",
+    // Halaman masuk (live) + katalog, detail barang, dan Listing Saya dari
+    // screenshot pengujian M10 di repo, disusun vertikal
+    image: { src: "/projects/full/itbeli.jpg", width: 1440, height: 3086 },
     featured: true,
   },
   {
-    id: "chatbot",
-    title: "Chatbot CLI",
-    category: "AI · Command Line",
+    id: "rangkaiasabermakna",
+    title: "RangkaiAsaBermakna",
+    category: "Client Website · Market Research",
     year: "2026",
     description:
-      "A terminal chatbot powered by the Claude API: remembers the conversation, has a custom persona, streams replies, handles errors, counts tokens, and saves chat history. Includes an offline twin that runs a local model through Ollama.",
-    stack: ["Python", "Claude API", "Ollama"],
-    repoUrl: "https://github.com/dhanesmd3/chatbot",
-    // Kode asli chatbot.py (aplikasi terminal, tidak punya tampilan web)
-    image: { src: "/projects/full/chatbot.jpg", width: 1440, height: 4834 },
+      "One-page market research site for Cakadep Sosmas BEM UI. Visitors answer a short survey, every response flows into the client's Google Sheets, and approved answers come back to the page as a word cloud.",
+    stack: ["Next.js", "TypeScript", "Tailwind CSS", "Google Apps Script"],
+    url: "https://rangkaiasabermakna.vercel.app",
+    image: {
+      src: "/projects/full/rangkaiasabermakna.jpg",
+      width: 1440,
+      height: 3777,
+    },
     featured: true,
   },
   {
@@ -221,19 +336,6 @@ export const projects: Project[] = [
     stack: ["React", "TanStack Router", "Tailwind CSS", "Vite"],
     note: "Private repository · site no longer online",
     image: { src: "/projects/full/oskm.jpg", width: 1440, height: 5400 },
-    featured: true,
-  },
-  {
-    id: "titikatm",
-    title: "titikATM",
-    category: "Hackathon",
-    year: "2026",
-    description:
-      "Finds the nearest ATM so people can avoid cross-bank withdrawal fees. Built for PIDI – DIGDAYA x Hackathon 2026, initiated by Bank Indonesia and OJK.",
-    stack: ["Next.js", "Tailwind CSS", "Maps API"],
-    url: "https://titikatm.dubius.id/",
-    image: { src: "/projects/titikatm.jpg", width: 1280, height: 590 },
-    status: "NEW",
     featured: true,
   },
   {
@@ -273,6 +375,87 @@ export const projects: Project[] = [
     image: { src: "/projects/full/quacompute.jpg", width: 1440, height: 2184 },
     featured: true,
   },
+
+  // ── Archive (list di bawah carousel) ──────────────────────────────────
+  {
+    id: "dailytective",
+    title: "Dailytective",
+    category: "Web Game",
+    year: "2026",
+    description:
+      "A daily detective game — one new case every morning from Grandma's house. Players search the room for evidence and deduce who, with what, and where. Every case is verified by a built-in solver before release, with streaks, ID/EN languages, and CI checks.",
+    stack: ["SvelteKit", "TypeScript", "Upstash Redis", "Vitest", "Vercel"],
+    url: "https://dailytective.dhanesworo.site",
+    repoUrl: "https://github.com/dhanesmd3/dailytective",
+    // Beranda + 4 langkah "How to play", disusun vertikal
+    image: {
+      src: "/projects/full/dailytective.jpg",
+      width: 1440,
+      height: 4500,
+    },
+    status: "IN PROGRESS",
+    featured: false,
+  },
+  {
+    id: "titikatm",
+    title: "titikATM",
+    category: "Hackathon",
+    year: "2026",
+    description:
+      "Finds the nearest ATM so people can avoid cross-bank withdrawal fees. Built for PIDI – DIGDAYA x Hackathon 2026, initiated by Bank Indonesia and OJK.",
+    stack: ["Next.js", "Tailwind CSS", "Maps API"],
+    url: "https://titikatm.dubius.id/",
+    image: { src: "/projects/titikatm.jpg", width: 1280, height: 590 },
+    featured: false,
+  },
+  {
+    id: "chatbot",
+    title: "Chatbot CLI",
+    category: "AI · Command Line",
+    year: "2026",
+    description:
+      "A terminal chatbot powered by the Claude API: remembers the conversation, has a custom persona, streams replies, handles errors, counts tokens, and saves chat history. Includes an offline twin that runs a local model through Ollama.",
+    stack: ["Python", "Claude API", "Ollama"],
+    repoUrl: "https://github.com/dhanesmd3/chatbot",
+    // Kode asli chatbot.py (aplikasi terminal, tidak punya tampilan web)
+    image: { src: "/projects/full/chatbot.jpg", width: 1440, height: 4834 },
+    featured: false,
+  },
+  {
+    id: "malikboskami",
+    title: "MalikBOSKami — x86 Operating System",
+    category: "Course Project",
+    year: "2026",
+    description:
+      "A 32-bit protected-mode x86 operating system that runs in QEMU, with its own EXT2 file system, paging and swap, user mode, and a shell with pipelines (IF2130 Operating Systems).",
+    stack: ["C", "x86 Assembly", "QEMU", "Make"],
+    note: "Private repository",
+    featured: false,
+  },
+  {
+    id: "eigentsar",
+    title: "EigenTsar — Face Recognition",
+    category: "Course Project",
+    year: "2026",
+    description:
+      "Face recognition with eigenfaces. Jacobi rotation, SVD via the Gram matrix, and PCA are written from scratch, served through a FastAPI backend (IF2123 Linear & Geometric Algebra).",
+    stack: ["Python", "FastAPI", "NumPy", "pytest", "Docker"],
+    note: "Private repository",
+    status: "IN PROGRESS",
+    featured: false,
+  },
+  {
+    id: "qr-rapm",
+    title:
+      "Application of QR Decomposition in Regularized Adjusted Plus-Minus for Measuring NBA Player Impact",
+    category: "Paper",
+    year: "2026",
+    description:
+      "Linear Algebra paper that rebuilds every on-court lineup of the 2024–25 NBA regular season from play-by-play data and solves ridge-regularized APM with a Householder QR decomposition written from scratch.",
+    stack: ["Python", "NumPy", "pandas", "Matplotlib"],
+    repoUrl: "https://github.com/dhanesmd3/IF2123-QR-RAPM",
+    featured: false,
+  },
   {
     id: "fake-news-detection",
     title: "Fake News Detection",
@@ -280,7 +463,7 @@ export const projects: Project[] = [
     year: "2026",
     description:
       "Classifies Indonesian news as hoax or valid with TF-IDF and Logistic Regression (Naive Bayes as a baseline), trained on 27k articles.",
-    stack: ["Python", "Jupyter"],
+    stack: ["Python", "scikit-learn", "pandas", "Jupyter"],
     repoUrl: "https://github.com/dhanesmd3/Fake-News-Detection",
     status: "IN PROGRESS",
     featured: false,
@@ -503,6 +686,11 @@ export const achievements: Achievement[] = [
   {
     title: "1st Place, Mathematics — Olimpiade Nasional (OLNAS)",
     year: "2024",
+  },
+  {
+    title: "Top 8 Finalist — LOGICODIX 2026 Hackathon",
+    issuer: "Universitas Negeri Surabaya (UNESA) · Web category",
+    year: "2026",
   },
   {
     title: "Top 30 Team — HackNusa 2026",

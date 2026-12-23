@@ -2,7 +2,13 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import useEmblaCarousel from "embla-carousel-react";
-import { ArrowUpRight, ChevronLeft, ChevronRight, Lock } from "lucide-react";
+import {
+  ArrowUpRight,
+  ChevronDown,
+  ChevronLeft,
+  ChevronRight,
+  Lock,
+} from "lucide-react";
 import { projects, type Project } from "@/lib/data";
 import { cn } from "@/lib/utils";
 import { ProjectCard } from "./ProjectCard";
@@ -12,6 +18,9 @@ import { buttonStyles, labelClass } from "./ui";
 
 const featured = projects.filter((project) => project.featured);
 const archive = projects.filter((project) => !project.featured);
+
+// Berapa baris Archive yang langsung terlihat; sisanya lewat tombol "Show more"
+const ARCHIVE_INITIAL = 6;
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
@@ -82,6 +91,12 @@ export function Projects() {
   const [openId, setOpenId] = useState<string | null>(null);
   const toggleProject = (id: string) =>
     setOpenId((current) => (current === id ? null : id));
+
+  const [showAllArchive, setShowAllArchive] = useState(false);
+  const archiveHidden = archive.length - ARCHIVE_INITIAL;
+  const visibleArchive = showAllArchive
+    ? archive
+    : archive.slice(0, ARCHIVE_INITIAL);
 
   const onSelect = useCallback(() => {
     if (!emblaApi) return;
@@ -225,8 +240,8 @@ export function Projects() {
         {archive.length > 0 && (
           <Reveal className="mt-20">
             <h3 className={cn(labelClass, "text-muted")}>Archive</h3>
-            <ul className="mt-4">
-              {archive.map((project) => {
+            <ul id="projects-archive" className="mt-4">
+              {visibleArchive.map((project) => {
                 const href = project.url ?? project.repoUrl;
                 return (
                   <li
@@ -251,6 +266,30 @@ export function Projects() {
                 );
               })}
             </ul>
+
+            {archiveHidden > 0 && (
+              <button
+                type="button"
+                onClick={() => setShowAllArchive((value) => !value)}
+                aria-expanded={showAllArchive}
+                aria-controls="projects-archive"
+                className={cn(
+                  labelClass,
+                  "group mt-6 inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-fg glass-chip transition-colors duration-150 hover:border-line-strong",
+                )}
+              >
+                {showAllArchive ? "Show less" : `Show more (${archiveHidden})`}
+                <ChevronDown
+                  size={14}
+                  strokeWidth={1.5}
+                  className={cn(
+                    "transition-transform duration-300",
+                    showAllArchive && "rotate-180",
+                  )}
+                  aria-hidden="true"
+                />
+              </button>
+            )}
           </Reveal>
         )}
       </div>

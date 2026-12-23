@@ -4,6 +4,8 @@ import {
   GitBranch,
   LayoutTemplate,
   type LucideIcon,
+  Smartphone,
+  Sparkles,
 } from "lucide-react";
 import { toolGroups, type ToolGroup } from "@/lib/data";
 import { toolIcons } from "./icons";
@@ -16,6 +18,8 @@ const groupIcons: Record<ToolGroup["icon"], LucideIcon> = {
   languages: CodeXml,
   frontend: LayoutTemplate,
   backend: Database,
+  ai: Sparkles,
+  mobile: Smartphone,
   workflow: GitBranch,
 };
 
