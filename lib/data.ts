@@ -82,6 +82,7 @@ export type ToolIcon =
   | "java"
   | "kotlin"
   | "c"
+  | "cplusplus"
   | "lua"
   | "haskell"
   | "gnu"
@@ -139,6 +140,7 @@ export const toolGroups: ToolGroup[] = [
       { name: "Java", icon: "java" },
       { name: "Kotlin", icon: "kotlin" },
       { name: "C", icon: "c" },
+      { name: "C++", icon: "cplusplus" },
       { name: "Luau", icon: "lua" },
       { name: "Haskell", icon: "haskell" },
       { name: "GNU Prolog", icon: "gnu" },
@@ -277,7 +279,12 @@ export const projects: Project[] = [
     ],
     url: "https://panenpasti.vercel.app",
     repoUrl: "https://github.com/dhanesmd3/PanenPasti",
-    image: { src: "/projects/full/panenpasti.jpg", width: 1440, height: 3527 },
+    // Slide pilihan dari pitch deck (cover → tech stack), disusun vertikal
+    image: {
+      src: "/projects/full/panenpasti-deck.jpg",
+      width: 1440,
+      height: 4860,
+    },
     status: "TOP 8",
     featured: true,
   },
@@ -564,7 +571,7 @@ export const projects: Project[] = [
 ];
 
 // ─── Experience, Education & Achievements ────────────────────────────────
-// Sumber: profil LinkedIn (Profile.pdf, Oktober 2026).
+// Sumber: profil LinkedIn (Oktober 2026) + CV ATS (Desember 2026).
 
 export type ExperienceKind =
   "Organization" | "Community" | "Committee" | "Work";
@@ -582,6 +589,20 @@ export type Experience = {
 // sisanya muncul lewat tombol "Show earlier".
 export const experiences: Experience[] = [
   {
+    kind: "Committee",
+    role: "Frontend Developer, E-commerce Division",
+    organization: "Aku Masuk ITB (AMI) 2027",
+    period: "Nov 2026 — Now",
+    highlights: [], // TODO: tambah poin kalau ada
+  },
+  {
+    kind: "Organization",
+    role: "Media Intelligence Associate",
+    organization: "Inkubator IT",
+    period: "Nov 2026 — Now",
+    highlights: [], // TODO: tambah poin kalau ada
+  },
+  {
     kind: "Organization",
     role: "Club and Hobbies Intern",
     organization: "Himpunan Mahasiswa Informatika (HMIF) ITB",
@@ -590,9 +611,9 @@ export const experiences: Experience[] = [
   },
   {
     kind: "Organization",
-    role: "Media Intelligence Associate",
+    role: "Media Intelligence Intern Associate",
     organization: "Inkubator IT",
-    period: "Aug 2026 — Now",
+    period: "Aug 2026 — Oct 2026",
     highlights: [], // TODO: tambah poin kalau ada
   },
   {
@@ -609,6 +630,7 @@ export const experiences: Experience[] = [
     period: "Jun 2026 — Oct 2026",
     highlights: [
       "Built the public site's shell and home page sections (countdown, timeline, content) in a 28-person monorepo team.",
+      "Set up testing and made the weather forecast overlay accessible and responsive across screen sizes.",
     ],
   },
   {
@@ -680,6 +702,16 @@ export type Achievement = {
 
 export const achievements: Achievement[] = [
   {
+    title: "Top 8 Team — LOGICODIX 2026 Hackathon",
+    issuer: "Universitas Negeri Surabaya (UNESA) · Web category",
+    year: "2026",
+  },
+  {
+    title: "Top 30 Team — HackNusa 2026",
+    issuer: "Telkom University Hackathon · Human-Centric Security track",
+    year: "2026",
+  },
+  {
     title: "Absolute Winner — Indonesian National Mathematics Olympiad (INMO)",
     year: "2024",
   },
@@ -688,14 +720,13 @@ export const achievements: Achievement[] = [
     year: "2024",
   },
   {
-    title: "Top 8 Finalist — LOGICODIX 2026 Hackathon",
-    issuer: "Universitas Negeri Surabaya (UNESA) · Web category",
-    year: "2026",
+    title: "Gold Medal, Mathematics — Olimpiade Sains Siswa Indonesia (OSSI)",
+    year: "2024",
   },
   {
-    title: "Top 30 Team — HackNusa 2026",
-    issuer: "Telkom University Hackathon · Human-Centric Security track",
-    year: "2026",
+    title: "1st Place (Science) & 4th Place (Mathematics) — Pesona Edu",
+    issuer: "Provincial level",
+    year: "2024",
   },
 ];
 
