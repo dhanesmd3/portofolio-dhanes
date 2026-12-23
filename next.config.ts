@@ -12,6 +12,11 @@ const nextConfig: NextConfig = {
     // AVIF lebih kecil dari WebP; browser yang belum support otomatis dapat WebP.
     formats: ["image/avif", "image/webp"],
   },
+
+  experimental: {
+    // Upgrade Next.js lewat agent hanya untuk rilis keamanan
+    agentUpgrade: "security",
+  },
 };
 
 export default nextConfig;
